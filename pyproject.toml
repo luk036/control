@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lti-stability-cvxpy"
+version = "0.1.0"
+description = "Certify LTI stability with Lyapunov SDPs in CVXPY"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Wai-Shing Luk" }]
+dependencies = [
+    "numpy>=1.24",
+    "cvxpy>=1.4",
+    "clarabel>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+py-modules = ["lti_stability_cvxpy", "infeasibility_demo_cvxpy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
